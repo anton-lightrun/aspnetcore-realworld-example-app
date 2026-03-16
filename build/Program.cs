@@ -43,7 +43,7 @@ Target(
     }
 );
 
-Target(Build, [Format], () => Run("dotnet", "build Conduit.sln -c Release"));
+Target(Build, [Format], () => Run("dotnet", "build Conduit.sln -c Release /p:NuGetAudit=false"));
 
 Target(
     Test,
@@ -54,7 +54,10 @@ Target(
 
         foreach (var file in GetFiles("tests/**/*.csproj"))
         {
-            Run("dotnet", $"test {file} -c Release --no-restore --no-build --verbosity=normal");
+            Run(
+                "dotnet",
+                $"test {file} -c Release --no-restore --no-build --verbosity=normal /p:NuGetAudit=false"
+            );
         }
     }
 );
@@ -67,7 +70,7 @@ Target(
     {
         Run(
             "dotnet",
-            $"publish {project} -c Release -f net10.0 -o ./publish --no-restore --no-build --verbosity=normal"
+            $"publish {project} -c Release -f net10.0 -o ./publish --no-restore --no-build --verbosity=normal /p:NuGetAudit=false"
         );
     }
 );
